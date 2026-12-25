@@ -14,7 +14,8 @@ LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda
 
 
 
-SRC_URI = "git://git@github.com/integ01/aeld-assignment-7.git;protocol=ssh;branch=kernel-6.18-updates"
+
+SRC_URI = "git://github.com/cu-ecen-aeld/assignments-3-and-later-integ01;protocol=https;nobranch=1"
 SRC_URI[sha256sum] = "4dba36dc72296105c8d91c908b6e8efed85b934028c7424bfdfec4012141239e"
 
 
