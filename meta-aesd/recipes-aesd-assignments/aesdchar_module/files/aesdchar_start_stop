@@ -1,0 +1,58 @@
+#!/bin/sh
+
+MODULES="aesdchar"
+mode="664"
+
+if grep -q '^staff:' /etc/group; then
+  group="staff"
+else
+  group="wheel"
+fi
+
+# Based on misc-modules/module_load
+module_load() {
+  module=$1
+  device=$1
+
+  echo "Loading ${module}"
+  modprobe ${module} || return 1
+
+  # Get the major number (allocated by the driver) from /proc/devices
+  major=$(awk "\$2==\"${module}\" {print \$1}" /proc/devices)
+  if [ -n "${major}" ]; then
+    rm -f /dev/${device}
+    mknod /dev/${device} c ${major} 0
+    chgrp ${group} /dev/${device}
+    chmod ${mode} /dev/${device}
+  else
+    echo "No device found in /proc/devices for driver ${module} (this driver may not allocate a device)"
+  fi
+}
+
+# Based on misc-modules/module_unload
+module_unload() {
+  module=$1
+  device=$1
+
+  echo "Unloading ${module}"
+  rmmod ${module} || return 1
+  rm -f /dev/${device}
+}
+
+case "$1" in
+start)
+  for m in ${MODULES}; do module_load ${m} || rc=1; done
+  ;;
+stop)
+  for m in ${MODULES}; do module_unload ${m} || rc=1; done
+  ;;
+restart)
+  $0 stop
+  $0 start
+  rc=$?
+  ;;
+*)
+  echo "Usage: $0 {start|stop|restart}"
+  exit 1
+  ;;
+esac
