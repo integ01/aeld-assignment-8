@@ -15,7 +15,7 @@ EXTRA_IMAGE_FEATURES:append = " allow-root-login"
 IMAGE_FSTYPES:append = " ext4"
 
 # add my images
-CORE_IMAGE_EXTRA_INSTALL += "aesdchar_module"
+CORE_IMAGE_EXTRA_INSTALL += "aesdchar-module"
 CORE_IMAGE_EXTRA_INSTALL += "aesd-assignments"
 CORE_IMAGE_EXTRA_INSTALL += "scull"
 CORE_IMAGE_EXTRA_INSTALL += "misc-modules"
