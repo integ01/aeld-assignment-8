@@ -21,8 +21,7 @@ SRC_URI[sha256sum] = "4dba36dc72296105c8d91c908b6e8efed85b934028c7424bfdfec40121
 
 # Modify these as desired
 PV = "1.0+git"
-SRCREV = "25b603bf7355104ffffab4db1f48d5c8f1ee48b0"
-
+SRCREV = "cd83c147402dbada509afcc13ee67ade7f8f2b7c"
 inherit module
 
 #EXTRA_OEMAKE:append:task-install = " -C ${STAGING_KERNEL_DIR} M=${S}"

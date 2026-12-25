@@ -15,8 +15,7 @@ PV = "1.0+git${SRCPV}"
 #SRCREV = "09577a535267f30575835ce5b8ceec11dbf030f5"
 #SRCREV = "55ff468a594dd5d224db4809bff21f5e90ff379b"
 #SRCREV = "70685caa32ca9b3b76c7158349e772404cbce153"
-SRCREV = "25b603bf7355104ffffab4db1f48d5c8f1ee48b0"
-
+SRCREV = "cd83c147402dbada509afcc13ee67ade7f8f2b7c"
 # TODO: Add the aesdsocket application and any other files you will install in do_install below
 # See https://github.com/openembedded/openembedded-core/blob/wrynose/meta/conf/bitbake.conf for path prefixes like ${bindir}
 # or ${sysconfdir}"
